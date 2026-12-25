@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish Sahu</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
+  main { max-width: 640px; margin: auto; padding: 24px 16px; }
+  h1 { margin-bottom: 4px; }
+  h1, h2 { color: #58a6ff; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 16px 20px; margin-top: 20px; }
+  button, .btn { display: inline-block; background: #238636; color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font-size: 1rem; cursor: pointer; text-decoration: none; margin: 4px 6px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hello, I am Krish Sahu 👋</h1>
+  <p>Computer Science undergraduate (BSc) from India, interested in cybersecurity.</p>
+
+  <section class="card">
+    <h2>About Me</h2>
+    <ul>
+      <li>Interested in offensive security and Red Teaming</li>
+      <li>Learning Linux system administration</li>
+      <li>Skills: Java, Python, Kali Linux, Docker, Networking</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>My Story</h2>
+    <p id="story" aria-live="polite"></p>
+    <button id="next">Next ➜</button>
+  </section>
+
+  <section class="card">
+    <h2>Your Turn</h2>
+    <p>Did you like my story?</p>
+    <button id="like">👍 Yes, keep going!</button>
+    <a class="btn" id="hello" hidden>💬 Say hello on GitHub</a>
+    <p id="thanks" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+  const parts = [
+    "Chapter 1: I started my BSc in Computer Science with a lot of curiosity about how computers work.",
+    "Chapter 2: I studied Java, operating systems, computer architecture and networking.",
+    "Chapter 3: Cybersecurity caught my interest, so I began practising with Kali Linux and Docker.",
+    "Chapter 4: I completed a Packet Intercept CTF, a challenge on networking basics.",
+    "Chapter 5: My story is still being written. I am learning something new step by step."
+  ];
+  let i = 0;
+  const story = document.getElementById("story");
+  const next = document.getElementById("next");
+  function show() {
+    story.textContent = parts[i];
+    next.textContent = i === parts.length - 1 ? "Read again ↺" : "Next ➜";
+  }
+  next.onclick = () => { i = (i + 1) % parts.length; show(); };
+  show();
+
+  document.getElementById("like").onclick = () => {
+    document.getElementById("thanks").textContent = "Thank you for your support! 🙌";
+  };
+
+  // On GitHub Pages, build the "Say hello" link from the site address
+  if (location.hostname.endsWith(".github.io")) {
+    const user = location.hostname.split(".")[0];
+    const hello = document.getElementById("hello");
+    hello.href = "https://github.com/" + user + "/my-intro-website/issues/new";
+    hello.hidden = false;
+  }
+</script>
+</body>
+</html>
